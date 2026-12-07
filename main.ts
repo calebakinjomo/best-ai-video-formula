@@ -14,6 +14,12 @@ const len = [...TEXT].length;
 if (len < 1 || len > 1000 || TEXT.trim().length === 0) {
   throw new Error(`entry.txt must be 1-1000 chars, got ${len}`);
 }
+// Guard: all three locks (character, sound, carry-over) must be present.
+for (const lock of ["SHEET", "SOUND", "CARRY-OVER"]) {
+  if (!TEXT.includes(lock)) {
+    throw new Error(`entry.txt missing lock section: ${lock}`);
+  }
+}
 
 fs.mkdirSync("/output", { recursive: true });
 fs.writeFileSync("/output/entry.txt", TEXT, "utf8");
